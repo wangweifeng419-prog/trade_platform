@@ -34,6 +34,10 @@
 - 吴锦森（查询模块）：个人报告见 [docs/reports/实验二/](docs/reports/实验二/)，建表 SQL 见 [sql/](sql/) 下的 `05_publisher_account.sql`、`06_book_type.sql`、`07_book_info.sql`。
 - 当前两套材料对用户、书籍、订单的命名和状态值尚未统一（例如 `app_user` / `user_account`、`book` / `book_listing`、`ON_SALE` / `AVAILABLE`）；正式合并建库前需组内确认统一命名，暂不覆盖任何一方已提交内容。
 
+## 实验三软件设计
+
+- [林航的实验三个人报告（第四模块：订单取消）](docs/reports/实验三/32406300081_林航_实验三.docx) 包含五类 UML 图和七个设计走查场景。取消按原订单号核验买家和有效状态，订单与书籍在同一事务内更新；旧请求不能释放后来被其他买家预留的书籍。可编辑模型见 [订单取消设计图](design/订单取消/)。
+
 ## 文档入口
 
 - [实验一需求分析材料](docs/reports/实验一/)
