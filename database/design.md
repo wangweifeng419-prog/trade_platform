@@ -201,4 +201,3 @@ book(book_id PK,
 - 图表：Python 3.12.5 + Pillow 13.0.0 绘制，源文件见 [`diagrams/draw_diagrams.py`](diagrams/draw_diagrams.py)。
 - 排版：Microsoft Word 16.0。
 - 数据库类型按 MySQL 8.0 语法书写；未执行 SQL，选做部分按小组要求忽略。
-- 大模型使用：使用 DeepSeek（OpenCode 环境）辅助整理表结构初稿、检查约束表达和文字一致性；所有实体、主外键、业务约束由本人逐项核对。关键交互记录见个人报告 6.3 节。

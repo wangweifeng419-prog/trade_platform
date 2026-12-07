@@ -10,12 +10,12 @@
 
 | 分工 | 主责模型 | 当前状态 | 入口 |
 |---|---|---|---|
-| A（组长） | 类图、关键操作说明 | 待提交 | — |
+| A（组长） | 类图、关键操作说明 | 已提交取消相关类图 | [`订单取消/01_取消相关类图.svg`](订单取消/01_取消相关类图.svg) |
 | B | 顺序图、正常与异常交互 | 已提交 5 张顺序图 | [`sequence/`](sequence/) |
 | C（本人） | 协作图、消息对应说明、场景走查汇总 | 已完成 5 张通信图、消息对应表、10 个场景走查 | [`collaboration/`](collaboration/)、[`walkthrough/`](walkthrough/) |
-| D | 状态图、活动图 | 待提交 | — |
+| D | 状态图、活动图 | 已提交 2 张状态图、5 张活动图 | [`UML/Statechart Diagram/`](UML/Statechart%20Diagram/)、[`UML/Activity Diagram/`](UML/Activity%20Diagram/) |
 
-C 同时负责交叉检查 D 的状态图与活动图。当前仓库版本尚未包含 D 的成果，因此 [`cross-check/`](cross-check/) 先给出检查清单、期望状态迁移和活动流程；待 D 提交后再逐项核验并补充结论。
+C 同时负责交叉检查 D 的状态图与活动图。D 提交后，[`cross-check/state-activity-check.md`](cross-check/state-activity-check.md) 已按实际图更新核验结论：状态集合、守卫、取消时间、终态和异常出口基本一致；发现“取消活动图回滚仅写在注记里”和“类图 `CancelService` 与协作图 `CancellationService` 名称未统一”两项建议修订，已同步给 A/D。
 
 ---
 
@@ -121,8 +121,8 @@ py design/collaboration/tools/generate_communication.py --png
 
 ## 6. 待组内确认
 
-1. A 的类图方法签名是否与本文第 2.2 节的对象/操作名一致；若不一致，以 A 最终类图为准并同步协作图与映射表。
-2. D 的状态图/活动图是否采用 `AVAILABLE/RESERVED` 与 `ACTIVE/CANCELLED`；是否包含自购、越权、重复取消、旧请求晚到等异常出口。
+1. A 的类图已提交；类图 `CancelService` 与协作图 `CancellationService` 名称尚未统一，建议以 `CancellationService` 为准并在最终类图同步。
+2. D 的状态图/活动图已提交；核验结论见 [`cross-check/state-activity-check.md`](cross-check/state-activity-check.md)。两项建议修订：取消活动图补显式 rollback 出口；类图与协作图统一服务类名。
 3. 实验二 `book` / `ON_SALE` 与实验三 `book_listing` / `AVAILABLE` 的命名合并方案；正式建库前必须统一。
 4. `user_account` 是否增加账号状态字段。当前 `user_account` 只有 `user_id`、`username`、`created_at`，发布顺序图只校验发布者存在；若要求校验 `ACTIVE`，需同步修改表结构和 `checkSeller`。
 

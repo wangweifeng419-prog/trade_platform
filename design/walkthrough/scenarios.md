@@ -28,13 +28,13 @@
 - 协作图：`design/collaboration/01`～`05`（C）
 - 类/对象基线：`design/README.md` 第 2.2 节、`design/collaboration/README.md` 第 3 节
 - 数据库：`database/README.md`、`database/design.md`、`database/data-dictionary.md`、`sql/01`～`03`
-- 状态图/活动图：D 尚未提交；期望模型见 `design/cross-check/state-activity-check.md`
+- 状态图/活动图：D 已提交 2 张状态图、5 张活动图；实际核验结论见 `design/cross-check/state-activity-check.md`
 
 ### 1.3 判定口径
 
 - **通过**：需求、消息、状态迁移和数据库约束相互支持，未发现矛盾。
 - **通过但待同步**：设计推演成立，但顺序图/协作图/类图之间有一处文字或步骤需要组内同步。
-- **待核验**：依赖 D 的状态图/活动图，当前只能核对期望迁移，不能核对图形本身。
+- **已核验**：D 的状态图/活动图已提交并按实际图核对；未发现业务规则冲突，2 项建议修订见 `design/cross-check/state-activity-check.md`。
 
 ---
 
@@ -395,7 +395,7 @@
 2. **异常路径**：自购、重复/并发下单、越权取消、重复取消都能在协作图 `alt` 面板和服务层守卫中找到对应处理；数据库唯一索引是并发场景的最后防线。
 3. **边界路径**：取消后重订的关键不是“取消”本身，而是“旧取消请求晚到”不能影响新订单；协作图 03 用显式消息表达了这一点。
 4. **跨图一致性**：当前发现的主要问题不是业务规则冲突，而是命名和图形表达差异（`book`/`book_listing`、`ON_SALE`/`AVAILABLE`、分类字典/字符串、旧请求晚到未画出）。这些问题已记录在 R-01～R-07，需在最终合并前由组内确认。
-5. **待核验**：D 的状态图/活动图尚未提交，B-01、E-03、E-05 等场景的“状态迁移是否合法、活动图是否有对应异常出口”只能按期望模型核对，待 D 提交后在 `design/cross-check/state-activity-check.md` 补充实际检查结论。
+5. **D 图核验**：D 的状态图/活动图已提交，B-01、E-03、E-05 等场景的状态迁移和活动图异常出口已按实际图核对；结论见 `design/cross-check/state-activity-check.md`，其中两项建议修订为“取消活动图补显式 rollback 出口”和“统一 `CancelService` / `CancellationService` 类名”。
 
 ---
 

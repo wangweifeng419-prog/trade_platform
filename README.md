@@ -30,10 +30,11 @@
 本阶段围绕发布书籍、检索与查看、下单预留、取消订单四项核心业务，完成类图、顺序图、协作图、状态图和活动图，并进行跨模型一致性走查。共享设计入口为 [design/](design/)。
 
 - 许文博（顺序图）：5 张正常/异常交互顺序图，见 [design/sequence/](design/sequence/)。
-- 王伟锋（协作图，C 部分）：5 张通信图、对象与消息对应表、10 个场景走查汇总、D 状态图/活动图检查清单，见 [design/collaboration/](design/collaboration/)、[design/walkthrough/](design/walkthrough/) 和 [design/cross-check/](design/cross-check/)。
-- 类图（A）以及状态图、活动图（D）待组内提交后合并。
+- 王伟锋（协作图，C 部分）：5 张通信图、对象与消息对应表、10 个场景走查汇总、D 状态图/活动图检查结论，见 [design/collaboration/](design/collaboration/)、[design/walkthrough/](design/walkthrough/) 和 [design/cross-check/](design/cross-check/)。
+- 类图（A）见 [订单取消相关类图](design/订单取消/01_取消相关类图.svg)；状态图、活动图（D）见 [状态图目录](<design/UML/Statechart Diagram/>) 和 [活动图目录](<design/UML/Activity Diagram/>)。
 - 实验三共享模型统一采用 `book_listing`、`reservation_order`、`user_account` 及 `AVAILABLE/RESERVED`、`ACTIVE/CANCELLED` 命名；实验二发布模块的 `book`/`ON_SALE` 命名差异已记录在走查的 R-01，正式建库前需组内统一。
 - 协作图及其映射表由 [design/collaboration/tools/generate_communication.py](design/collaboration/tools/generate_communication.py) 生成，可按 [design/README.md](design/README.md) 第 5 节复现。
+- [王伟锋的实验三个人报告（C 部分：协作图、消息对应、场景走查）](docs/reports/实验三/32406300079_王伟锋_实验三.docx) 包含五类 UML 图说明、取消订单协作图与 13 条消息对应、6 个场景走查和 D 状态图/活动图交叉检查结论。
 - [林航的实验三个人报告（第四模块：订单取消）](docs/reports/实验三/32406300081_林航_实验三.docx) 包含五类 UML 图和七个设计走查场景。取消按原订单号核验买家和有效状态，订单与书籍在同一事务内更新；旧请求不能释放后来被其他买家预留的书籍。可编辑模型见 [订单取消设计图](design/订单取消/)。
 
 ## 实验二数据库设计
@@ -63,7 +64,11 @@
 - [实验三软件设计共享模型](design/)
 - [实验三协作图与消息对应说明](design/collaboration/README.md)
 - [实验三场景走查汇总](design/walkthrough/scenarios.md)
-- [实验三状态图/活动图交叉检查清单](design/cross-check/state-activity-check.md)
+- [实验三状态图/活动图交叉检查结论](design/cross-check/state-activity-check.md)
+- [实验三个人报告（王伟锋）](docs/reports/实验三/32406300079_王伟锋_实验三.docx)
+- [实验三个人报告（许文博）](docs/reports/实验三/32406300083_许文博_实验三.docx)
+- [实验三个人报告（吴锦森）](docs/reports/实验三/3240630082_吴锦森_实验三.docx)
+- [实验三个人报告（林航）](docs/reports/实验三/32406300081_林航_实验三.docx)
 - [AI Agent 开发规范](AGENTS.md)
 
 ## 仓库结构
@@ -82,7 +87,7 @@
 │   ├── sequence/            # 顺序图（许文博）
 │   ├── collaboration/       # 协作图、消息对应表与生成脚本（王伟锋）
 │   ├── walkthrough/         # 场景走查汇总（王伟锋）
-│   └── cross-check/         # 状态图/活动图检查清单（王伟锋，待D提交）
+│   └── cross-check/         # 状态图/活动图检查结论（王伟锋）
 ├── docs/
 │   └── reports/
 │       ├── 实验一/          # 实验一需求分析报告
