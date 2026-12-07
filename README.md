@@ -27,11 +27,14 @@
 
 ## 实验二数据库设计
 
-本阶段由王伟锋负责发布书籍模块的数据库设计，许文博负责下单模块；成果入口为 [database/](database/) 和 [sql/](sql/)。
+本阶段由王伟锋负责发布书籍模块的数据库设计，许文博负责下单模块，吴锦森负责查询模块，林航负责订单取消模块；成果入口为 [database/](database/) 和 [sql/](sql/)。
 
 - 王伟锋（发布模块）：`app_user`、`book_category`、`book` 三张表，设计说明、概念 ER 图、表间关系图和数据字典见 [database/README.md](database/README.md)，建表 SQL 见 [sql/04_book_publish.sql](sql/04_book_publish.sql)。
 - 许文博（下单模块）：个人报告见 [docs/reports/实验二/](docs/reports/实验二/)，建表 SQL 见 [sql/](sql/) 下的 `01_user_account.sql`、`02_book_listing.sql`、`03_reservation_order.sql`。
 - 吴锦森（查询模块）：个人报告见 [docs/reports/实验二/](docs/reports/实验二/)，建表 SQL 见 [sql/](sql/) 下的 `05_publisher_account.sql`、`06_book_type.sql`、`07_book_info.sql`。
+- 林航（订单取消模块）：个人报告见 [docs/reports/实验二/](docs/reports/实验二/)，概念 ER 图与表间关系图见 [docs/reports/实验二/diagrams/](docs/reports/实验二/diagrams/)。订单取消不新增实体和表，复用下单模块的三张表（`user_account`、`book_listing`、`reservation_order`），表名与 [sql/](sql/) 下 `01`～`03` 一致。
+- 组级互评交换材料（第 18 组）：[互评交换材料_第18组.docx](docs/reports/实验二/互评交换材料_第18组.docx)，含概念 ER 图、三表数据字典、表间关系图、规范化分析与 4 个走查场景；以 `sql/01`～`03` 的订单链路命名为统一口径，发布模块命名差异在文末标注为组内待合并事项。
+- 互评记录（第 18 组审第 19 组）：[互评记录_第18组审第19组.docx](docs/reports/实验二/互评记录_第18组审第19组.docx)，按《03_实验二_互评与提交记录》模板填写第 1～4 项；结论为：概念模型需修改、表结构与约束需修改、表间关系图需修改、业务场景符合。意见处理、修订后复核与提交入口由第 19 组填写。
 - 当前两套材料对用户、书籍、订单的命名和状态值尚未统一（例如 `app_user` / `user_account`、`book` / `book_listing`、`ON_SALE` / `AVAILABLE`）；正式合并建库前需组内确认统一命名，暂不覆盖任何一方已提交内容。
 
 ## 实验三软件设计
@@ -45,6 +48,10 @@
 - [实验二个人报告（王伟锋）](docs/reports/实验二/32406300079_王伟锋_实验二.docx)
 - [实验二个人报告（许文博·下单模块）](<docs/reports/实验二/32406300083 许文博 软件243.docx>)
 - [实验二个人报告（吴锦森·查询模块）](<docs/reports/实验二/32406300082 吴锦森 软件243.docx>)
+- [实验二个人报告（林航·订单取消模块）](docs/reports/实验二/32406300081_林航_实验二.docx)
+- [实验二互评交换材料（第 18 组）](docs/reports/实验二/互评交换材料_第18组.docx)
+- [实验二互评记录（第 18 组审第 19 组）](docs/reports/实验二/互评记录_第18组审第19组.docx)
+- [实验二设计图（林航·订单取消模块及组级交换材料）](docs/reports/实验二/diagrams/)
 - [实验二建表 SQL](sql/)
 - [AI Agent 开发规范](AGENTS.md)
 
@@ -62,7 +69,8 @@
 ├── docs/
 │   └── reports/
 │       ├── 实验一/          # 实验一需求分析报告
-│       └── 实验二/          # 实验二数据库设计报告（王伟锋、许文博）
+│       └── 实验二/          # 实验二数据库设计个人报告、组级互评交换材料与互评记录
+│           └── diagrams/    # 林航（订单取消模块）及组级交换材料用图、生成脚本
 └── sql/                     # 实验二建表 SQL
     ├── 01_user_account.sql  # 下单模块：用户
     ├── 02_book_listing.sql  # 下单模块：书籍
@@ -78,7 +86,7 @@
 | 信息 | 当前状态 |
 | --- | --- |
 | 小组规模 | 4 人 |
-| 小组编号 | 待补充 |
+| 小组编号 | 第 18 组 |
 | 成员 GitHub 账号与分工 | 待组内确认 |
 | GitHub Projects 看板 | 待补充链接 |
 
